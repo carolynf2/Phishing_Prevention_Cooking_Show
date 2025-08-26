@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Prevention Cooking Show</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Comfortaa:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="studio-header">
+                <h1>🍳 CHEF CYBER'S KITCHEN 🔐</h1>
+                <p class="show-tagline">Cooking Up Secure Email Habits!</p>
+            </div>
+            
+            <div class="host-intro">
+                <div class="chef-avatar">👨‍🍳</div>
+                <div class="intro-text">
+                    <p>Welcome to the most delicious cybersecurity show on TV!</p>
+                    <p>I'm Chef Cyber, and today we'll be cooking up some amazing recipes to protect against phishing attacks!</p>
+                </div>
+            </div>
+
+            <div class="menu-options">
+                <button class="chef-button primary" onclick="startShow()">🎬 START COOKING SHOW</button>
+                <button class="chef-button" onclick="showRecipeBook()">📚 RECIPE BOOK</button>
+                <button class="chef-button" onclick="showIngredients()">🥕 INGREDIENTS GUIDE</button>
+                <button class="chef-button" onclick="showInstructions()">📺 HOW TO COOK</button>
+            </div>
+
+            <div class="show-stats">
+                <div class="stat-card">
+                    <h3>🏆 Episodes Completed</h3>
+                    <p id="episodes-completed">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>⭐ Audience Rating</h3>
+                    <p id="audience-rating">New Host</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🍽️ Recipes Mastered</h3>
+                    <p id="recipes-mastered">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions Screen -->
+        <div id="instructions" class="screen">
+            <div class="cookbook">
+                <h2>📺 COOKING SHOW GUIDE</h2>
+                <div class="cookbook-content">
+                    <div class="cooking-step">
+                        <h3>🎯 Your Mission</h3>
+                        <p>Host your own cooking show where you create "security recipes" by combining cybersecurity ingredients!</p>
+                    </div>
+
+                    <div class="cooking-step">
+                        <h3>🍳 How to Cook</h3>
+                        <ol>
+                            <li><strong>Choose a Challenge:</strong> Pick a phishing scenario to tackle</li>
+                            <li><strong>Select Ingredients:</strong> Choose security concepts from your pantry</li>
+                            <li><strong>Combine & Cook:</strong> Mix ingredients to create the perfect recipe</li>
+                            <li><strong>Present to Audience:</strong> Explain your recipe on camera</li>
+                            <li><strong>Get Feedback:</strong> Audience rates your cooking performance</li>
+                        </ol>
+                    </div>
+
+                    <div class="cooking-step">
+                        <h3>🥕 Ingredient Types</h3>
+                        <ul>
+                            <li><strong>🔍 Detection Spices:</strong> Help identify suspicious emails</li>
+                            <li><strong>🛡️ Protection Proteins:</strong> Defend against attacks</li>
+                            <li><strong>📚 Education Essentials:</strong> Knowledge-based ingredients</li>
+                            <li><strong>⚙️ Technical Tools:</strong> Software and system protections</li>
+                            <li><strong>🤝 Human Habits:</strong> Behavioral security practices</li>
+                        </ul>
+                    </div>
+
+                    <div class="cooking-step">
+                        <h3>🌟 Scoring</h3>
+                        <ul>
+                            <li><strong>Ingredient Match:</strong> How well ingredients address the challenge</li>
+                            <li><strong>Recipe Balance:</strong> Using diverse security approaches</li>
+                            <li><strong>Presentation Style:</strong> Clear, entertaining explanations</li>
+                            <li><strong>Audience Appeal:</strong> Engaging and memorable delivery</li>
+                        </ul>
+                    </div>
+                </div>
+                <button class="chef-button" onclick="showMainMenu()">🏠 BACK TO STUDIO</button>
+            </div>
+        </div>
+
+        <!-- Ingredients Guide Screen -->
+        <div id="ingredients-guide" class="screen">
+            <div class="cookbook">
+                <h2>🥕 CYBERSECURITY PANTRY</h2>
+                <div id="ingredients-catalog" class="ingredients-catalog">
+                    <!-- Ingredients will be populated by JavaScript -->
+                </div>
+                <button class="chef-button" onclick="showMainMenu()">🏠 BACK TO STUDIO</button>
+            </div>
+        </div>
+
+        <!-- Recipe Book Screen -->
+        <div id="recipe-book" class="screen">
+            <div class="cookbook">
+                <h2>📚 MASTER RECIPE COLLECTION</h2>
+                <div id="recipe-collection" class="recipe-collection">
+                    <!-- Completed recipes will be populated by JavaScript -->
+                </div>
+                <button class="chef-button" onclick="showMainMenu()">🏠 BACK TO STUDIO</button>
+            </div>
+        </div>
+
+        <!-- Episode Selection Screen -->
+        <div id="episode-selection" class="screen">
+            <div class="episode-board">
+                <h2>🎬 TODAY'S COOKING CHALLENGES</h2>
+                <div class="episode-intro">
+                    <p>Welcome to Chef Cyber's Kitchen! Choose today's phishing prevention challenge:</p>
+                </div>
+                <div id="episodes-list" class="episodes-list">
+                    <!-- Episodes will be populated by JavaScript -->
+                </div>
+                <button class="chef-button" onclick="showMainMenu()">🏠 BACK TO STUDIO</button>
+            </div>
+        </div>
+
+        <!-- Cooking Stage Screen -->
+        <div id="cooking-stage" class="screen">
+            <!-- Stage Header -->
+            <div class="stage-header">
+                <div class="show-title">
+                    <h2>🎬 CHEF CYBER'S KITCHEN - LIVE</h2>
+                    <div class="live-indicator">🔴 LIVE</div>
+                </div>
+                <div class="episode-info">
+                    <h3 id="current-episode">Episode: Suspicious Sender Soufflé</h3>
+                    <p id="episode-challenge">Challenge: Create a recipe to detect suspicious email senders</p>
+                </div>
+            </div>
+
+            <!-- Cooking Area -->
+            <div class="cooking-workspace">
+                <!-- Pantry (Available Ingredients) -->
+                <div class="pantry-section">
+                    <h3>🏪 YOUR PANTRY</h3>
+                    <div id="available-ingredients" class="ingredients-grid">
+                        <!-- Available ingredients will be populated -->
+                    </div>
+                </div>
+
+                <!-- Recipe Bowl (Selected Ingredients) -->
+                <div class="recipe-section">
+                    <h3>🍲 RECIPE IN PROGRESS</h3>
+                    <div class="recipe-bowl">
+                        <div id="recipe-bowl" class="bowl-content">
+                            <div class="bowl-placeholder">
+                                <p>Drag ingredients here to create your recipe!</p>
+                                <div class="bowl-icon">🥣</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="recipe-actions">
+                        <button id="clear-recipe" class="action-btn secondary" onclick="clearRecipe()">🗑️ CLEAR BOWL</button>
+                        <button id="cook-recipe" class="action-btn primary" onclick="cookRecipe()" disabled>🍳 START COOKING!</button>
+                    </div>
+                </div>
+
+                <!-- Cooking Tips -->
+                <div class="tips-section">
+                    <h3>👨‍🍳 COOKING TIPS</h3>
+                    <div id="cooking-tips" class="tips-display">
+                        <div class="tip-item">
+                            <p id="current-tip">Choose ingredients that work together to address the challenge!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Camera Controls -->
+            <div class="camera-controls">
+                <button class="chef-button" onclick="showEpisodeSelection()">📺 CHANGE EPISODE</button>
+            </div>
+        </div>
+
+        <!-- Presentation Screen -->
+        <div id="presentation" class="screen">
+            <div class="studio-set">
+                <div class="presentation-header">
+                    <h2>🎥 ON AIR: RECIPE PRESENTATION</h2>
+                    <div class="audience-counter">👥 Viewers: <span id="viewer-count">1,247</span></div>
+                </div>
+
+                <!-- Recipe Display -->
+                <div class="recipe-showcase">
+                    <div class="dish-presentation">
+                        <h3 id="recipe-name">Suspicious Sender Detector Stew</h3>
+                        <div class="recipe-visual">
+                            <div id="recipe-image" class="recipe-img">🍲</div>
+                        </div>
+                        <div id="recipe-ingredients-display" class="ingredients-in-recipe">
+                            <!-- Recipe ingredients will be shown here -->
+                        </div>
+                    </div>
+
+                    <!-- Presentation Script -->
+                    <div class="script-section">
+                        <h3>📜 YOUR COOKING EXPLANATION</h3>
+                        <div id="presentation-script" class="script-display">
+                            <!-- Auto-generated presentation script -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audience Feedback -->
+                <div class="audience-section">
+                    <h3>👥 LIVE AUDIENCE REACTIONS</h3>
+                    <div id="audience-feedback" class="feedback-stream">
+                        <!-- Live audience comments will appear here -->
+                    </div>
+                </div>
+
+                <!-- Presentation Actions -->
+                <div class="presentation-actions">
+                    <button class="action-btn primary large" onclick="deliverPresentation()">🎤 PRESENT TO AUDIENCE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results" class="screen">
+            <div class="results-studio">
+                <div class="results-header">
+                    <h2 id="results-title">🏆 EPISODE COMPLETE!</h2>
+                </div>
+
+                <div class="results-content">
+                    <!-- Recipe Rating -->
+                    <div class="recipe-rating">
+                        <h3>🍽️ Recipe Rating</h3>
+                        <div id="recipe-stars" class="star-rating">⭐⭐⭐⭐⭐</div>
+                        <p id="rating-text">Excellent Recipe!</p>
+                    </div>
+
+                    <!-- Audience Feedback -->
+                    <div class="audience-rating">
+                        <h3>👥 Audience Score</h3>
+                        <div class="score-display">
+                            <span id="audience-score" class="score-number">85</span>
+                            <span class="score-suffix">/100</span>
+                        </div>
+                        <p id="audience-comment">The audience loved your creative approach!</p>
+                    </div>
+
+                    <!-- Detailed Feedback -->
+                    <div class="detailed-feedback">
+                        <h3>📝 Judge's Comments</h3>
+                        <div id="judges-feedback" class="feedback-text">
+                            <!-- Detailed feedback will be generated -->
+                        </div>
+                    </div>
+
+                    <!-- Recipe Unlock -->
+                    <div id="recipe-unlock" class="unlock-notification">
+                        <h3>🎉 New Recipe Unlocked!</h3>
+                        <div class="unlocked-recipe">
+                            <div id="unlocked-recipe-name" class="recipe-title">Suspicious Sender Detector Stew</div>
+                            <p>Added to your Recipe Book!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Actions -->
+                <div class="results-actions">
+                    <button class="chef-button primary" onclick="showEpisodeSelection()">🎬 NEXT EPISODE</button>
+                    <button class="chef-button" onclick="showRecipeBook()">📚 VIEW RECIPE BOOK</button>
+                    <button class="chef-button" onclick="showMainMenu()">🏠 BACK TO STUDIO</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
